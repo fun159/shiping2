@@ -1,0 +1,710 @@
+/* dashboard.css */
+
+/* 全局高度控制 */
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    min-height: 600px;
+    min-width: 1280px;
+    overflow: hidden;
+    background: linear-gradient(120deg, rgba(173, 216, 230, 0.8), rgba(240, 248, 255, 0.2));
+    color: #e4f0fb;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    font-size: 14px;
+}
+
+/* 顶部导航栏 - 固定高度 */
+.header {
+    height: 60px;
+    background: linear-gradient(90deg, var(--theme-primary), var(--theme-primary) 80%);
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    margin: 8px 16px 8 16px;
+    /* 移除下边距 */
+    box-shadow: 0 4px 0px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--theme-primary);
+    flex-shrink: 0;
+}
+
+/* 内容区域容器 - 关键高度自适应 */
+.main-content-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0 16px 16px 16px;
+    /* 底部添加内边距 */
+    overflow: hidden;
+    /* 禁止滚动 */
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    gap: 16px;
+    height: 100%;
+    /* 填充父容器高度 */
+    min-height: 0;
+    /* 允许子元素收缩 */
+}
+
+/* 所有面板高度自适应 */
+.panel-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    /* 允许子元素收缩 */
+}
+
+/* 左侧面板 (25%) */
+.left-panel {
+    width: 25%;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* 中间面板 (50%) */
+.middle-panel {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    margin-left: -25px;
+    /* 向左移动 10px */
+}
+
+/* 右侧面板 (25%) */
+.right-panel {
+    width: 25%;
+    /* 保持原始宽度不变 */
+    margin: 20px 0 0 -15px;
+    /* 上右下左（负左margin向左移动15px） */
+    padding-right: 15px;
+    /* 补偿内部空间 */
+    position: relative;
+    z-index: 1;
+    border-radius: 8px 0 0 8px;
+    /* 左侧圆角 */
+}
+
+/* 面板公用样式 */
+.panel-section {
+    width: 90%;
+    max-width: 900px;
+    height: auto;
+    margin: 10px auto;
+    /* 减少上下外边距（原18px） */
+    min-height: 250px;
+    /* 减少最小高度（原300px） */
+    padding: 20px 12px 20px;
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-section2 {
+    width: 90%;
+    max-width: 900px;
+    height: auto;
+    margin: 25px auto;
+    /* 增加上下外边距 */
+    min-height: 365px;
+    /* 增加最小高度（原300px） */
+    padding: 40px 12px;
+    /* 增加上下内边距（原32px） */
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 学校情况区块 */
+.stats-section {
+    flex-shrink: 0;
+    /* 禁止收缩 */
+    margin-bottom: 18px;
+}
+
+/* 出勤表现区块 */
+.attendance-section {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* 学院排名列表 */
+.top-list {
+    margin-top: 20px;
+    /* 向下移动20px */
+    padding-top: 10px;
+    /* 顶部内边距增加呼吸空间 */
+    position: relative;
+}
+
+.top-list-container {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.ranking {
+    margin-top: 10px;
+    height: calc(100% - 40px);
+    /* 保持总高度不变 */
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 图表容器优化 */
+.charts-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 14px;
+    /* 间距稍微大一点 */
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+    margin-top: 16px;
+    justify-content: center;
+    /* 水平居中 */
+    align-content: center;
+    /* 垂直居中 */
+    padding: 0 15px;
+    /* 两边留点内边距 */
+}
+
+.chart-box {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    height: 95%;
+    /* 100%撑满父容器行高 */
+    max-height: 420px;
+    /* 适当放大最大高度 */
+    min-height: 280px;
+    width: 100%;
+    /* 宽度撑满单元格 */
+    box-sizing: border-box;
+}
+
+/* 视频预览区 - 高度精确控制 */
+.video-section {
+    height: 35%;
+    min-height: 200px;
+    margin-bottom: 16px;
+}
+
+/* 分析结果区 - 高度精确控制 */
+.analysis-section {
+    flex: 1;
+    min-height: 0;
+}
+
+/* 实时指标网格 */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+    /* 固定高度 */
+}
+
+/* 字体优化 */
+.school-name {
+    font-size: 22px;
+    color: #0d47a1 !important;
+    /* 深一点的蓝色标题 */
+}
+
+.panel-title1 {
+    display: block;
+    /* 确保单独成行 */
+    width: 100%;
+    /* 占满整行 */
+    color: #0d47a1 !important;
+    font-size: 18px;
+    /* 放大字体（原15px） */
+    font-weight: bold;
+    /* 加粗 */
+    padding-bottom: 8px;
+    /* 增加下边距 */
+    margin-bottom: 10px;
+    /* 增加与内容的间距 */
+    border-bottom: 2px solid var(--theme-primary) !important;
+    margin-top: -15px;
+    /* 重置之前的负边距 */
+}
+
+.panel-title2 {
+    display: block;
+    /* 确保单独成行 */
+    width: 100%;
+    /* 占满整行 */
+    color: #0d47a1 !important;
+    font-size: 18px;
+    /* 放大字体（原15px） */
+    font-weight: bold;
+    /* 加粗 */
+    padding-bottom: 8px;
+    /* 增加下边距 */
+    margin-bottom: 15px;
+    /* 增加与内容的间距 */
+    border-bottom: 2px solid var(--theme-primary) !important;
+    margin-top: -20px;
+    /* 重置之前的负边距 */
+}
+
+.panel-title3 {
+    display: block;
+    width: 100%;
+    color: #0d47a1 !important;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    /* 从10px增加到15px */
+    margin-top: 10px;
+    /* 从0px改为10px，向下移动 */
+    padding-bottom: 8px;
+    /* 增加下边距，强化下划线效果 */
+    border-bottom: 2px solid var(--theme-primary) !important;
+    position: relative;
+    /* 为可能的微调做准备 */
+    top: 5px;
+    /* 可选：额外微调5px */
+}
+
+.panel-title4 {
+    display: block;
+    /* 确保单独成行 */
+    width: 100%;
+    /* 占满整行 */
+    color: #0d47a1 !important;
+    font-size: 18px;
+    /* 放大字体（原15px） */
+    font-weight: bold;
+    /* 加粗 */
+    margin-bottom: 10px;
+    /* 增加与内容的间距 */
+    border-bottom: 2px solid var(--theme-primary) !important;
+    margin-top: 0px;
+    /* 重置之前的负边距 */
+}
+
+.stat-value {
+    font-size: 19px;
+    color: #1890ff !important;
+    /* 高亮蓝色数值 */
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+    /* 浅白阴影增强空气感 */
+}
+
+.stat-name,
+.metric-name,
+.rank-name,
+.metric-label {
+    font-size: 13px;
+    color: #0d47a1 !important;
+    /* 深一点的蓝色标题 */
+    margin-top: 2px;
+}
+
+/* 控制元素最小尺寸 */
+.chart,
+.mini-chart {
+    min-height: 150px;
+    /* 确保图表有足够空间 */
+    flex: 1;
+}
+
+/* 底部边缘保护 */
+.bottom-spacer {
+    height: 2px;
+    flex-shrink: 0;
+}
+
+/* ===== 细节样式 ===== */
+
+/* 顶部导航栏内部 */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.week-selector {
+    display: flex;
+    align-items: center;
+}
+
+.week-label {
+    font-size: 14px;
+    color: #e4f0fb;
+    /* 浅色文字 */
+    margin-right: 8px;
+}
+
+.week-select {
+    background-color: rgba(12, 41, 88, 0.8);
+    border: 1px solid #2a5999;
+    color: #e0f0ff;
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    outline: none;
+}
+
+.week-select:focus {
+    border-color: var(--theme-primary);
+    box-shadow: 0 0 0 2px var(--theme-primary-light);
+}
+
+.exit-button {
+    background: rgba(12, 41, 88, 0.7);
+    border: 1px solid #2a6cce;
+    color: #e4f0fb;
+    /* 浅色文字 */
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.exit-button:hover {
+    background: var(--theme-primary-dark);
+    transform: translateY(-2px);
+}
+
+/* 统计卡片 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 800px;
+    /* 限制最大宽度 */
+    margin: 40px auto 0;
+    /* 居中显示 */
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.15);
+    /* 半透明白底 */
+    backdrop-filter: blur(10px);
+    /* 毛玻璃核心 */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    /* 弱化边框 */
+    border-radius: 6px;
+    padding: 12px;
+    border: 1px solid #0d47a1;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.stat-value {
+    font-weight: 700;
+    color: #1890ff !important;
+    /* 高亮蓝色数值 */
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+    /* 浅白阴影增强空气感 */
+    margin-bottom: 4px;
+}
+
+.stat-name {
+    color: #a4d0ff;
+}
+
+/* 出勤指标 */
+.attendance-row {
+    display: flex;
+    margin-bottom: 12px;
+}
+
+.metric {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    /* 半透明白底 */
+    backdrop-filter: blur(10px);
+    /* 毛玻璃核心 */
+    margin: 0 5px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    /* 弱化边框 */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.metric-value {
+    font-weight: 700;
+    color: #1890ff !important;
+    /* 高亮蓝色数值 */
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+    /* 浅白阴影增强空气感 */
+    margin: 4px 0;
+}
+
+/* 排名列表 */
+.ranking-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed #2a5999;
+    height: 36px;
+}
+
+.ranking-item:last-child {
+    border-bottom: none;
+}
+
+.rank-index {
+    width: 26px;
+    display: flex;
+    justify-content: center;
+    margin-right: 8px;
+}
+
+.rank-number {
+    width: 22px;
+    height: 22px;
+    background: #1a2a4d;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #a4d0ff;
+    border: 1px solid #2a6cce;
+    font-size: 12px;
+}
+
+.rank-name {
+    flex: 1;
+    color: #e0f0ff;
+}
+
+.rank-bar {
+    flex: 2;
+    height: 8px;
+    background: rgba(12, 41, 88, 0.7);
+    border-radius: 5px;
+    margin: 0 8px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    background-color: var(--theme-primary) !important;
+}
+
+.rank-value {
+    width: 48px;
+    font-weight: 600;
+    color: #1890ff !important;
+    /* 高亮蓝色数值 */
+    font-size: 12px;
+    text-align: right;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+    /* 浅白阴影增强空气感 */
+}
+
+/* 活跃度指标 */
+.engagement-stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0;
+    /* 增加上下内边距 */
+    transform: scale(1.05);
+    /* 整体放大5% */
+    transform-origin: center;
+    /* 从中心放大 */
+}
+
+.engagement-metric {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.metric-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+    margin-top: 10px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+}
+
+.metric-label {
+    color: #a4d0ff;
+    text-align: center;
+}
+
+.chart-title {
+    color: #0d47a1 !important;
+    /* 深一点的蓝色标题 */
+    margin-bottom: 6px;
+    text-align: center;
+    border-bottom: 2px solid var(--theme-primary) !important;
+}
+
+/* 视频预览 */
+.video-container {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.15);
+    /* 半透明白底 */
+    backdrop-filter: blur(10px);
+    /* 毛玻璃核心 */
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image:
+        linear-gradient(45deg, #1a2a4d 25%, transparent 25%),
+        linear-gradient(-45deg, #1a2a4d 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1a2a4d 75%),
+        linear-gradient(-45deg, transparent 75%, #1a2a4d 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+.video-placeholder {
+    text-align: center;
+    color: #4da0ff;
+}
+
+.video-icon {
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+.video-controls {
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.control-btn {
+    background: rgba(26, 42, 77, 0.8);
+    border: 1px solid #2a6cce;
+    color: #a4d0ff;
+    border-radius: 4px;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 13px;
+}
+
+.control-btn:hover {
+    background: var(--theme-primary-dark);
+    color: #fff;
+}
+
+/* 分析结果 */
+.result-title {
+    font-size: 15px;
+    font-weight: bold;
+    /* 加粗 */
+    color: #0d47a1 !important;
+    /* 深一点的蓝色标题 */
+    margin: 8px 0;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--theme-primary) !important;
+}
+
+.metric-item {
+    background: rgba(255, 255, 255, 0.15);
+    /* 半透明白底 */
+    backdrop-filter: blur(10px);
+    /* 毛玻璃核心 */
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    /* 弱化边框 */
+    padding: 8px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.metric-value {
+    font-weight: 700;
+    color: #1890ff !important;
+    /* 高亮蓝色数值 */
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+    /* 浅白阴影增强空气感 */
+    margin-bottom: 5px;
+}
+
+.mini-chart {
+    background: rgba(255, 255, 255, 0.15);
+    /* 半透明白底 */
+    backdrop-filter: blur(10px);
+    /* 毛玻璃效果 */
+    border-radius: 8px;
+    /* 稍大的圆角 */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    /* 半透明边框 */
+    height: 120px;
+    /* 从80px增加到120px，拉长50% */
+    box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.1),
+        inset 0 0 10px rgba(255, 255, 255, 0.1);
+    /* 内外阴影结合 */
+    margin: 5px 0;
+    /* 增加上下外边距 */
+    transition: all 0.3s ease;
+    /* 添加过渡动画 */
+}
+
+/* 可选：悬停效果增强 */
+.mini-chart:hover {
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow:
+        0 6px 25px rgba(0, 0, 0, 0.15),
+        inset 0 0 15px rgba(255, 255, 255, 0.15);
+}

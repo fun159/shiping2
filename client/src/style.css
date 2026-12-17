@@ -1,0 +1,167 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #ffffff;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  width: 100%;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+.card {
+  padding: 2em;
+}
+
+/* #app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+} */
+
+/* 确保所有元素正确填充视口 */
+html, body, #app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+.class-list {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.class-item {
+  padding: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed rgba(26, 42, 77, 0.5);
+  color: #0d47a1;
+}
+
+.class-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.class-teacher {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.class-course, .class-location {
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+.class-list {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 10px;
+  margin-top: 10px;
+  height: 200px; /* 固定高度 */
+  overflow-y: auto; /* 垂直滚动 */
+  scrollbar-width: thin; /* 更细的滚动条 */
+  scrollbar-color: #1890ff rgba(255,255,255,0.1); /* 滚动条颜色 */
+}
+
+/* 针对Webkit浏览器定制滚动条 */
+.class-list::-webkit-scrollbar {
+  width: 6px;
+}
+.class-list::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+}
+.class-list::-webkit-scrollbar-thumb {
+  background-color: #1890ff;
+  border-radius: 3px;
+}
+.class-item {
+  padding: 10px 8px;
+  margin-bottom: 6px;
+  border-bottom: 1px dashed rgba(26, 42, 77, 0.5);
+  color: #0d47a1;
+  transition: all 0.2s; /* 添加悬停效果 */
+}
+
+.class-item:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateX(2px);
+}
+@media (max-width: 768px) {
+  .class-list {
+    height: 150px; /* 移动端稍小的高度 */
+  }
+}
+
+@media (min-height: 900px) {
+  .class-list {
+    height: 300px; /* 大屏幕更大的高度 */
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "DATABASE": {
+    "host": "127.0.0.1",
+    "user": "app_user",
+    "passwd": "",
+    "port": 3306,
+    "db": "classroom_source",
+    "charset": "utf8mb4"
+  },
+  "STATISTICS_DB": {
+    "host": "127.0.0.1",
+    "user": "app_user",
+    "passwd": "",
+    "port": 3306,
+    "db": "classroom_statistics",
+    "charset": "utf8mb4"
+  }
+}
